@@ -860,6 +860,15 @@ export default function GlenwoodCabinsPage() {
         buttonLabel="Find a Stay Near the Caddo River →"
       />
 
+      <Section>
+        <aside className="rounded-3xl border border-black/10 bg-[color:var(--bg-card)] p-6 shadow-sm md:p-8">
+          <p className={eyebrowClass}>Local business promotion · For rental owners</p>
+          <h2 className="mt-2 text-2xl font-semibold text-[color:var(--color-text)]">Need help with cabin turnovers?</h2>
+          <p className={`mt-3 ${bodyTextClass}`}>Lyn &amp; Lili’s Tidy House offers vacation rental cleaning, guest-ready resets and optional hot tub care around Glenwood and the Caddo River area. Contact them about your property, turnover schedule and quote.</p>
+          <a href="https://www.lynandlilistidyhouse.com/locations/glenwood-ar/airbnb-cleaning?utm_source=glenwoodarkansas.org&amp;utm_medium=referral&amp;utm_campaign=rental_cleaning" rel="sponsored" className="mt-4 inline-block font-semibold text-[color:var(--color-accent)]">View Glenwood rental cleaning services →</a>
+        </aside>
+      </Section>
+
       <NearbyAmitySection />
 
       <Section>
