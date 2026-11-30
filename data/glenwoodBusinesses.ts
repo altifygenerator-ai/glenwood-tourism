@@ -188,11 +188,11 @@ export const glenwoodBusinesses: GlenwoodBusiness[] = [
     category: "Local Service",
     type: "House Cleaning • Deep Cleaning • Rental Turnovers • Organization",
     description:
-      "Locally owned home services for Glenwood, Amity, and nearby communities. Offers regular and deep cleaning, Airbnb and cabin turnovers, move-out cleaning, home organization, and non-medical senior household help.",
+      "Locally owned home services for Glenwood, Amity, and nearby communities. Offers regular and deep cleaning, Airbnb and cabin turnovers with optional hot tub care, move-out cleaning, home organization, and non-medical senior household help.",
     image: "/images/local-services/lyn-lilis-tidy-house.svg",
     phone: "870-260-4536",
     address: "Serving Glenwood, Amity & nearby areas",
-    website: "https://www.lynandlilistidyhouse.com/",
+    website: "https://www.lynandlilistidyhouse.com/house-cleaning-glenwood-ar",
   },
   {
     name: "Glenwood Auto Parts",
