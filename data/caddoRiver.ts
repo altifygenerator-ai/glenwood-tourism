@@ -6,8 +6,8 @@ export const caddoRiverGuide = {
       "A practical local guide to floating, tubing, launching, shuttles, river outfitters, cabins, and planning a Glenwood river weekend.",
     image: "/images/glenwood/river3.jpg",
     primaryCta: {
-      label: "River Questions",
-      href: "#river-questions",
+      label: "Check river conditions",
+      href: "#river-conditions",
     },
     secondaryCta: {
       label: "What to Bring",

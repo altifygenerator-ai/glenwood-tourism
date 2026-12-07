@@ -2,7 +2,7 @@ import { caddoRiverGuide } from "@/data/caddoRiver";
 
 export default function CaddoRiverOutfitters() {
   return (
-    <section className="section">
+    <section id="river-outfitters" className="section">
       <div className="container">
         <div className="mb-12 max-w-3xl">
           <div className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[color:var(--color-accent)]">

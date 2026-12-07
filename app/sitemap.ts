@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.glenwoodarkansas.org";
   const contentUpdated = new Date("2026-09-20T12:00:00-05:00");
@@ -75,7 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/caddo-river`,
-      lastModified: contentUpdated,
+      lastModified: new Date("2026-12-07T00:00:00-06:00"),
       changeFrequency: "weekly",
       priority: 0.95,
     },

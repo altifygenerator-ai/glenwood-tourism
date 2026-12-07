@@ -3,10 +3,12 @@ import Link from "next/link";
 const checkItems = [
   {
     title: "Check recent rain and water level",
-    text: "The Caddo can change fast after rain, and a stretch that worked last weekend may not be right for every group today.",
+    link: { href: "https://waterdata.usgs.gov/monitoring-location/USGS-07359610/", label: "View the Caddo Gap gauge" },
+    text: "The USGS gauge near Caddo Gap shows upstream water levels. Check the observation time, then ask your outfitter which stretch they are running today.",
   },
   {
-    title: "Call an outfitter before guessing",
+    title: "Confirm the route and shuttle",
+    link: { href: "#river-outfitters", label: "Find a Glenwood outfitter" },
     text: "Local outfitters can help with float routes, launch and pickup spots, timing, rentals, and whether the water is right for the day.",
   },
   {
@@ -28,7 +30,7 @@ const quickLinks = [
 
 export default function CaddoTripCheck() {
   return (
-    <section className="section py-12">
+    <section id="river-conditions" className="section py-12">
       <div className="container">
         <div className="overflow-hidden rounded-[2rem] border border-black/10 bg-[color:var(--bg-card)] shadow-sm">
           <div className="grid gap-0 lg:grid-cols-[0.82fr_1.18fr]">
@@ -81,6 +83,11 @@ export default function CaddoTripCheck() {
                     <p className="mt-3 text-sm leading-6 !text-[color:var(--color-muted)]">
                       {item.text}
                     </p>
+                    {item.link && (
+                      <a href={item.link.href} className="mt-3 inline-block font-semibold underline">
+                        {item.link.label}
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
