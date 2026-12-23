@@ -363,6 +363,7 @@ export default function GlenwoodBusinessDirectoryPage({
             <div className="grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr]">
               <TrackedFeatureLink
                 href={getBusinessHref(mainBusiness)}
+                measureListing
                 business={mainBusiness.name}
                 city="Glenwood"
                 page={trackingPage ?? "unknown"}

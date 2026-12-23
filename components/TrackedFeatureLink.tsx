@@ -16,6 +16,7 @@ type TrackedFeatureLinkProps = {
   placementType?: string;
   newTab?: boolean;
   eventName?: string;
+  measureListing?: boolean;
 };
 
 export default function TrackedFeatureLink({
@@ -30,6 +31,7 @@ export default function TrackedFeatureLink({
   placementType,
   newTab = false,
   eventName = "Featured Listing Click",
+  measureListing = false,
 }: TrackedFeatureLinkProps) {
   function handleClick() {
     track(eventName, {
@@ -46,7 +48,7 @@ export default function TrackedFeatureLink({
 
   if (isInternalLink) {
     return (
-      <Link href={href} className={className} onClick={handleClick}>
+      <Link href={href} className={className} onClick={handleClick} data-nstp-business-name={measureListing ? business : undefined}>
         {children}
       </Link>
     );
@@ -55,6 +57,7 @@ export default function TrackedFeatureLink({
   return (
     <a
       href={href}
+      data-nstp-business-name={measureListing ? business : undefined}
       className={className}
       onClick={handleClick}
       target={newTab ? "_blank" : undefined}
