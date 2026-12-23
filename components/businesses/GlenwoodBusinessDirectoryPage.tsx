@@ -133,7 +133,7 @@ function DirectoryCard({
   );
 
   return (
-    <article className="group overflow-hidden rounded-[1.5rem] border border-black/10 bg-[color:var(--bg-card)] shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+    <article data-nstp-business-name={business.name} className="group overflow-hidden rounded-[1.5rem] border border-black/10 bg-[color:var(--bg-card)] shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
       {isFeatured && trackingPage ? (
         <TrackedFeatureLink
           href={href}
@@ -363,6 +363,7 @@ export default function GlenwoodBusinessDirectoryPage({
             <div className="grid items-start gap-6 lg:grid-cols-[1.05fr_0.95fr]">
               <TrackedFeatureLink
                 href={getBusinessHref(mainBusiness)}
+                measureListing
                 business={mainBusiness.name}
                 city="Glenwood"
                 page={trackingPage ?? "unknown"}
