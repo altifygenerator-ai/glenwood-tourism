@@ -116,7 +116,7 @@ function BusinessCard({ business, featured = false }: { business: GlenwoodBusine
   );
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-black/10 bg-[color:var(--bg-card)] shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+    <article data-nstp-business-name={business.name} className="group overflow-hidden rounded-2xl border border-black/10 bg-[color:var(--bg-card)] shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
       {featured ? (
         <TrackedFeatureLink
           href={href}
