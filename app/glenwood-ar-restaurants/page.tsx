@@ -14,6 +14,16 @@ export const metadata = {
   },
 };
 
+// Exact central identities. Bayou Bella's uses the directory spelling;
+// the actual card and directory match both website and phone.
+const measuredRestaurantNames: Record<string, string> = {
+  "Arrow 6 Coffee Co.": "Arrow 6 Coffee Co.",
+  "Bayou Bella’s & Biscuits": "Bayou Bella's & Biscuits",
+  "Caddo Cafe": "Caddo Cafe",
+  "Fish Nest Family Restaurant": "Fish Nest Family Restaurant",
+  "Flavor-Licious Glenwood": "Flavor-Licious Glenwood",
+  "Mercado Restaurant": "Mercado Restaurant",
+};
 const restaurants = [
   {
     name: "Slate Rock Brewing",
@@ -663,6 +673,7 @@ style={{
                 restaurant && (
                   <div
                     key={restaurant.name}
+                    data-nstp-business-name={measuredRestaurantNames[restaurant.name]}
                     className="flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-[color:var(--bg-card)] shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                   >
                     {restaurant.image && (
@@ -739,6 +750,7 @@ style={{
           {standardRestaurants.map((restaurant) => (
             <article
               key={restaurant.name}
+                    data-nstp-business-name={measuredRestaurantNames[restaurant.name]}
               className={`${cardClass} flex h-full flex-col p-6`}
             >
               <div className="flex flex-1 flex-col gap-5 md:flex-row">

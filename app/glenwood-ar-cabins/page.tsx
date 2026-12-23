@@ -15,6 +15,14 @@ export const metadata = {
   },
 };
 
+// Match only exact active identities verified in the central directory; the
+// other editorial cards are intentionally unmeasured until mapped.
+const measuredStayNames = new Set([
+  "Arrowhead Cabins and Camping", "At Living Water Cabins", "Caddo Bend Lodge",
+  "Caddo River Access RV Park", "Caddo River Cabins", "Caddo River Camping & Canoe Rental",
+  "Caddo River Motel & Cabin Rental", "Hangout Properties", "Ouachita Mountain Inn",
+  "Riverwood Inn of Glenwood", "Swaha Lodge & Marina",
+]);
 const stays = [
 {
   name: "At Living Water Cabins",
@@ -586,7 +594,7 @@ export default function GlenwoodCabinsPage() {
 
         <div className="space-y-8">
      {atLivingWater && (
-  <div className="overflow-hidden rounded-[2rem] border border-[color:var(--color-accent)]/40 bg-[color:var(--bg-card)] shadow-2xl">
+  <div data-nstp-business-name={atLivingWater.name} className="overflow-hidden rounded-[2rem] border border-[color:var(--color-accent)]/40 bg-[color:var(--bg-card)] shadow-2xl">
     <div className="grid lg:grid-cols-[1.08fr_0.92fr]">
       <div className="relative min-h-[460px] overflow-hidden bg-[color:var(--color-accent)]">
         <div
@@ -696,6 +704,7 @@ export default function GlenwoodCabinsPage() {
                 stay && (
                   <div
                     key={stay.name}
+                    data-nstp-business-name={measuredStayNames.has(stay.name) ? stay.name : undefined}
                     className="flex h-full flex-col overflow-hidden rounded-3xl border border-black/10 bg-[color:var(--bg-card)] shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                   >
                     {stay.image && (
@@ -776,6 +785,7 @@ export default function GlenwoodCabinsPage() {
           {standardStays.map((stay) => (
             <article
               key={stay.name}
+                    data-nstp-business-name={measuredStayNames.has(stay.name) ? stay.name : undefined}
               className={`${cardClass} flex h-full flex-col p-6`}
             >
               <div className="flex flex-1 flex-col gap-5 md:flex-row">
