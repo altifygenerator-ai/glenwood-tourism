@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ShopArkansasLink from "./ShopArkansasLink";
 import { useState } from "react";
 
 const thingsToDoLinks = [
@@ -112,7 +113,9 @@ export default function Navbar() {
 
             <div className="absolute left-0 top-full hidden min-w-[230px] pt-3 group-hover:block group-focus-within:block">
               <div className="overflow-hidden rounded-xl border border-black/10 bg-[color:var(--bg-card)] py-2 text-[color:var(--color-text)] shadow-xl">
-                {planLinks.map((link) => (
+                {planLinks.map((link) => link.href === "https://natural-state-illustrated.printify.me/" ? (
+                  <ShopArkansasLink key={link.href} placement="desktop_nav" className="block px-4 py-2.5 transition hover:bg-[color:var(--color-bg)]" />
+                ) : (
                   <Link
                     key={link.href}
                     href={link.href}
@@ -264,7 +267,9 @@ export default function Navbar() {
                 Plan Your Trip
               </p>
 
-              {planLinks.map((link) => (
+              {planLinks.map((link) => link.href === "https://natural-state-illustrated.printify.me/" ? (
+                <ShopArkansasLink key={link.href} placement="mobile_nav" onNavigate={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 font-medium transition hover:bg-[color:var(--color-bg)]" />
+              ) : (
                 <Link
                   key={link.href}
                   href={link.href}
