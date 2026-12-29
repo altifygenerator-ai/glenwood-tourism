@@ -1,3 +1,5 @@
+import ShopArkansasLink from "./ShopArkansasLink";
+
 const exploreLinks = [
   { href: "/", label: "Home" },
   { href: "/explore", label: "Things To Do" },
@@ -158,14 +160,18 @@ function FooterLinkGroup({
       <ul className="space-y-2.5 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <a
-              href={link.href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              className="inline-flex text-white/80 transition hover:text-white hover:underline hover:underline-offset-4"
-            >
-              {link.label}
-            </a>
+            {link.href === "https://natural-state-illustrated.printify.me/" ? (
+              <ShopArkansasLink placement="footer" className="inline-flex text-white/80 transition hover:text-white hover:underline hover:underline-offset-4" />
+            ) : (
+              <a
+                href={link.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
+                className="inline-flex text-white/80 transition hover:text-white hover:underline hover:underline-offset-4"
+              >
+                {link.label}
+              </a>
+            )}
           </li>
         ))}
       </ul>
