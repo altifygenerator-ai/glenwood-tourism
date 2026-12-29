@@ -8,7 +8,7 @@ const checkItems = [
   },
   {
     title: "Confirm the route and shuttle",
-    link: { href: "#river-outfitters", label: "Find a Glenwood outfitter" },
+    link: { href: "/caddo-river#river-outfitters", label: "Find a Glenwood outfitter" },
     text: "Local outfitters can help with float routes, launch and pickup spots, timing, rentals, and whether the water is right for the day.",
   },
   {
