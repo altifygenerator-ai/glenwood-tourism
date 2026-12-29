@@ -18,6 +18,7 @@ const visitorLinks = [
   { href: "/glenwood-ar-restaurants", label: "Restaurants" },
   { href: "/glenwood-ar-cabins", label: "Cabins & Places to Stay" },
   { href: "/glenwood-ar-shops-supplies", label: "Shops & Supplies" },
+  { href: "https://natural-state-illustrated.printify.me/", label: "Shop Arkansas" },
   { href: "/glenwood-outdoor-businesses", label: "Outdoor Businesses" },
   { href: "/glenwood-local-services", label: "Local Services" },
   { href: "/pet-friendly-glenwood-ar", label: "Pet-Friendly Glenwood" },
