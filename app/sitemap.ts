@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { hasUnconfirmedCleanupDate } from "@/lib/event-public-policy";
 
 export const revalidate = 300;
 
@@ -205,7 +206,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const { data: events, error } = await supabaseAdmin
     .from("events")
-    .select("slug, updated_at")
+    .select("site, slug, updated_at, start_date, source_url")
     .eq("status", "approved")
     .eq("site", "glenwood")
     .or(`start_date.gte.${today},end_date.gte.${today}`);
@@ -215,7 +216,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   const eventRoutes: MetadataRoute.Sitemap =
-    events?.map((event) => ({
+    events?.filter((event) => !hasUnconfirmedCleanupDate(event)).map((event) => ({
       url: `${baseUrl}/events/${event.slug}`,
       lastModified: event.updated_at ? new Date(event.updated_at) : contentUpdated,
       changeFrequency: "weekly",
