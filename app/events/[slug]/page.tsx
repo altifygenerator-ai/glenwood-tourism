@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getEventBySlug } from "@/lib/events";
+import { hasUnconfirmedCleanupDate } from "@/lib/event-public-policy";
 
 type EventPageProps = {
   params: Promise<{
@@ -40,6 +41,15 @@ export async function generateMetadata({ params }: EventPageProps) {
     };
   }
 
+  if (hasUnconfirmedCleanupDate(event)) {
+    return {
+      title: `${event.title} | Date Not Confirmed | Glenwood Arkansas Events`,
+      description: "The 2027 date and time are not confirmed. Check the Glenwood Regional Chamber for the current cleanup schedule.",
+      robots: { index: false, follow: true },
+      alternates: { canonical: `/events/${slug}` },
+    };
+  }
+
   return {
     title: `${event.title} | Glenwood Arkansas Events`,
     description:
@@ -57,6 +67,23 @@ export default async function EventSlugPage({ params }: EventPageProps) {
   const event = await getEventBySlug(slug);
 
   if (!event) notFound();
+
+  if (hasUnconfirmedCleanupDate(event)) {
+    return (
+      <main className="mx-auto max-w-6xl px-6 py-16">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[color:var(--color-accent)]">Community</p>
+        <h1 className="mb-6 text-4xl font-semibold md:text-5xl">{event.title}</h1>
+        <article className="max-w-3xl rounded-3xl border border-black/5 bg-white p-8 shadow-sm">
+          <h2 className="mb-4 text-3xl font-semibold">2027 Date and Time Not Confirmed</h2>
+          <p className="leading-relaxed text-[color:var(--color-muted)]">
+            The Glenwood Regional Chamber describes the Great American Clean Up as an annual community cleanup. Its current source page lists Saturday, April 11, without confirming a 2027 schedule. Please check with the Chamber for the next confirmed date, time and meeting place.
+          </p>
+          <a href="https://glenwoodregionalchamber.com/the-great-american-clean-up" target="_blank" rel="noopener noreferrer" className="mt-8 inline-block rounded-md bg-black px-5 py-3 font-medium text-white hover:opacity-90">View Official Source</a>
+          <a href="/events" className="ml-4 mt-8 inline-block font-medium underline">Browse Current Events</a>
+        </article>
+      </main>
+    );
+  }
 
   const startTime = formatTime(event.start_time);
   const endTime = formatTime(event.end_time);
