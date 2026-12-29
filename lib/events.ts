@@ -1,5 +1,6 @@
 import { unstable_noStore as noStore } from "next/cache";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { hasUnconfirmedCleanupDate } from "@/lib/event-public-policy";
 
 export type EventStatus = "draft" | "pending" | "approved" | "rejected";
 
@@ -72,14 +73,14 @@ export async function getUpcomingApprovedEvents(
     .gte("start_date", today)
     .order("start_date", { ascending: true })
     .order("start_time", { ascending: true })
-    .limit(limit);
+    .limit(limit + 2);
 
   if (error) {
     console.error("Error fetching upcoming events:", error);
     return [];
   }
 
-  return data as TourismEvent[];
+  return (data as TourismEvent[]).filter((event) => !hasUnconfirmedCleanupDate(event)).slice(0, limit);
 }
 
 export async function getHomePreviewEvents(
@@ -99,14 +100,14 @@ export async function getHomePreviewEvents(
     .order("featured", { ascending: false })
     .order("start_date", { ascending: true })
     .order("start_time", { ascending: true })
-    .limit(limit);
+    .limit(limit + 2);
 
   if (error) {
     console.error("Error fetching homepage preview events:", error);
     return [];
   }
 
-  return data as TourismEvent[];
+  return (data as TourismEvent[]).filter((event) => !hasUnconfirmedCleanupDate(event)).slice(0, limit);
 }
 
 export async function getWeekendEvents(site: EventSite = "glenwood") {
@@ -140,7 +141,7 @@ export async function getWeekendEvents(site: EventSite = "glenwood") {
     return [];
   }
 
-  return data as TourismEvent[];
+  return (data as TourismEvent[]).filter((event) => !hasUnconfirmedCleanupDate(event));
 }
 
 export async function getEventBySlug(
